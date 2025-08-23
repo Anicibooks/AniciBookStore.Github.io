@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة النور - متجر الكتب الإلكتروني</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            min-width: 250px;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            background: white;
+            cursor: pointer;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .book-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .book-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .book-author {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .book-category {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .book-price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #38a169;
+            margin-bottom: 15px;
+        }
+
+        .book-description {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .no-results {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            color: #666;
+            font-size: 1.2em;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .search-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-input {
+                min-width: auto;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 مكتبة النور</h1>
+            <p class="subtitle">اكتشف عالماً من الكتب والمعرفة</p>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن كتاب، مؤلف أو موضوع...">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">جميع الفئات</option>
+                    <option value="أدب">أدب</option>
+                    <option value="علوم">علوم</option>
+                    <option value="تاريخ">تاريخ</option>
+                    <option value="فلسفة">فلسفة</option>
+                    <option value="تقنية">تقنية</option>
+                    <option value="طبخ">طبخ</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="stats">
+            <div class="stats-number" id="bookCount">12</div>
+            <div>كتاب متوفر</div>
+        </div>
+
+        <div id="booksContainer" class="books-grid"></div>
+        <div id="noResults" class="no-results" style="display: none;">
+            <p>🔍 لم يتم العثور على نتائج مطابقة لبحثك</p>
+            <p>جرب استخدام كلمات مفتاحية مختلفة</p>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الكتب التجريبية
+        const books = [
+            {
+                id: 1,
+                title: "مئة عام من العزلة",
+                author: "غابرييل غارثيا ماركيث",
+                category: "أدب",
+                price: "45 ريال",
+                description: "رواية كلاسيكية من أعمال الأدب العالمي، تحكي قصة عائلة بونديا عبر مئة عام من التاريخ",
+                icon: "📖"
+            },
+            {
+                id: 2,
+                title: "تاريخ العلم",
+                author: "برتراند راسل",
+                category: "علوم",
+                price: "38 ريال",
+                description: "استكشاف شامل لتطور العلم عبر التاريخ من العصور القديمة حتى العصر الحديث",
+                icon: "🔬"
+            },
+            {
+                id: 3,
+                title: "الحضارة الإسلامية",
+                author: "أحمد أمين",
+                category: "تاريخ",
+                price: "52 ريال",
+                description: "دراسة معمقة للحضارة الإسلامية وإنجازاتها في مختلف المجالات العلمية والثقافية",
+                icon: "🏛️"
+            },
+            {
+                id: 4,
+                title: "مقدمة في الفلسفة",
+                author: "ويل ديورانت",
+                category: "فلسفة",
+                price: "41 ريال",
+                description: "مدخل شامل لعالم الفلسفة وأهم المدارس والفلاسفة عبر التاريخ",
+                icon: "🤔"
+            },
+            {
+                id: 5,
+                title: "تعلم البرمجة",
+                author: "جون سميث",
+                category: "تقنية",
+                price: "67 ريال",
+                description: "دليل عملي لتعلم البرمجة من الصفر مع أمثلة تطبيقية وتمارين عملية",
+                icon: "💻"
+            },
+            {
+                id: 6,
+                title: "فن الطبخ العربي",
+                author: "فاطمة الزهراء",
+                category: "طبخ",
+                price: "33 ريال",
+                description: "مجموعة رائعة من الوصفات التراثية والحديثة من المطبخ العربي الأصيل",
+                icon: "🍽️"
+            },
+            {
+                id: 7,
+                title: "رحلة في عالم الشعر",
+                author: "نزار قباني",
+                category: "أدب",
+                price: "29 ريال",
+                description: "مختارات من أجمل القصائد العربية الحديثة مع شرح وتحليل أدبي",
+                icon: "✨"
+            },
+            {
+                id: 8,
+                title: "علم الفيزياء الحديثة",
+                author: "ستيفن هوكينغ",
+                category: "علوم",
+                price: "78 ريال",
+                description: "استكشاف مبسط لأعقد نظريات الفيزياء الحديثة من النسبية إلى ميكانيكا الكم",
+                icon: "⚛️"
+            },
+            {
+                id: 9,
+                title: "قصة الأندلس",
+                author: "راغب السرجاني",
+                category: "تاريخ",
+                price: "46 ريال",
+                description: "سرد تاريخي شامل لتاريخ الأندلس من الفتح حتى السقوط",
+                icon: "🏰"
+            },
+            {
+                id: 10,
+                title: "الذكاء الاصطناعي",
+                author: "مصطفى محمد",
+                category: "تقنية",
+                price: "89 ريال",
+                description: "مقدمة شاملة لعالم الذكاء الاصطناعي وتطبيقاته في الحياة العملية",
+                icon: "🤖"
+            },
+            {
+                id: 11,
+                title: "فلسفة الجمال",
+                author: "أرسطو",
+                category: "فلسفة",
+                price: "35 ريال",
+                description: "تأملات فلسفية عميقة في طبيعة الجمال والفن والإبداع الإنساني",
+                icon: "🎨"
+            },
+            {
+                id: 12,
+                title: "أسرار المعجنات",
+                author: "شيف أحمد",
+                category: "طبخ",
+                price: "42 ريال",
+                description: "دليل شامل لإتقان صنع المعجنات والحلويات الشرقية والغربية",
+                icon: "🥖"
+            }
+        ];
+
+        let filteredBooks = [...books];
+
+        function renderBooks(booksToRender) {
+            const container = document.getElementById('booksContainer');
+            const noResults = document.getElementById('noResults');
+            
+            if (booksToRender.length === 0) {
+                container.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                container.style.display = 'grid';
+                noResults.style.display = 'none';
+                
+                container.innerHTML = booksToRender.map(book => `
+                    <div class="book-card">
+                        <div class="book-image">${book.icon}</div>
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">بقلم: ${book.author}</div>
+                        <div class="book-category">${book.category}</div>
+                        <div class="book-price">${book.price}</div>
+                        <div class="book-description">${book.description}</div>
+                        <button class="btn" onclick="contactAboutBook('${book.title}')">
+                            استفسار عن الكتاب
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            // تحديث عدد الكتب
+            document.getElementById('bookCount').textContent = booksToRender.length;
+        }
+
+        function filterBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            
+            filteredBooks = books.filter(book => {
+                const matchesSearch = book.title.toLowerCase().includes(searchTerm) ||
+                                    book.author.toLowerCase().includes(searchTerm) ||
+                                    book.description.toLowerCase().includes(searchTerm);
+                                    
+                const matchesCategory = !categoryFilter || book.category === categoryFilter;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            renderBooks(filteredBooks);
+        }
+
+        function contactAboutBook(bookTitle) {
+            alert(`شكراً لاهتمامك بكتاب "${bookTitle}"!\n\nللاستفسار أو الطلب:\n📞 الهاتف: [رقم هاتفك]\n📧 الإيميل: [إيميلك]\n📍 العنوان: [عنوان المتجر]`);
+        }
+
+        // إضافة مستمعي الأحداث
+        document.getElementById('searchInput').addEventListener('input', filterBooks);
+        document.getElementById('categoryFilter').addEventListener('change', filterBooks);
+
+        // تحميل الكتب عند بدء الصفحة
+        renderBooks(books);
+    </script>
+</body>
+</html>
